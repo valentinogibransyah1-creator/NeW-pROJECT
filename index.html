@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Kalkulasi FTTH Interaktif</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-[#f0f2f5] text-gray-700 font-sans min-h-screen dynamic-bg">
+    <header class="container mx-auto px-4 pt-12 pb-6 text-center">
+      <div class="neo-card p-8 max-w-4xl mx-auto rounded-3xl">
+        <h1
+          class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-gray-800"
+        >
+          <span id="typing-text" class="neon-text"></span
+          ><span class="cursor">|</span>
+        </h1>
+        <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto">
+          Estimasi biaya infrastruktur Fiber To The Home (FTTH) secara presisi,
+          cepat, dan terstandarisasi. Mulai perhitungan komponen di bawah ini.
+        </p>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-tower-cell text-blue-500 mr-2"></i> 1.
+            Kalkulasi Komponen Tiang FO
+          </h2>
+          <form
+            id="form-tiang"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Nama Tiang</label
+                >
+                <input
+                  type="text"
+                  id="t-nama"
+                  placeholder="Nama Tiang"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi Penempatan</label
+                >
+                <input
+                  type="text"
+                  id="t-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="t-lat"
+                  placeholder="Contoh: -6.2088"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="t-lng"
+                  placeholder="Contoh: 106.8456"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Panjang Tiang</label
+                >
+                <select id="t-panjang" class="neo-input w-full">
+                  <option value="4M">4 Meter</option>
+                  <option value="9M">9 Meter</option>
+                  <option value="14M">14 Meter</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Biaya Tiang (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="t-biaya"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-500 block mb-1"
+                >Biaya Pemasangan Tiang (Rp)</label
+              >
+              <input
+                type="number"
+                id="t-pasang"
+                placeholder="0"
+                class="neo-input w-full"
+                min="0"
+                required
+              />
+            </div>
+            <button
+              type="button"
+              onclick="hitungTiang()"
+              class="neo-btn w-full text-blue-600 font-bold py-2 mt-2 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-cable-car text-emerald-500 mr-2"></i> 2.
+            Kalkulasi Kabel Feeder Utama
+          </h2>
+          <form
+            id="form-feeder"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Nama Kabel</label
+                >
+                <input
+                  type="text"
+                  id="f-nama"
+                  placeholder="Nama Kabel"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi Penempatan</label
+                >
+                <input
+                  type="text"
+                  id="f-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="f-lat"
+                  placeholder="Koordinat Lat"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="f-lng"
+                  placeholder="Koordinat Lng"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Panjang Penarikan</label
+                >
+                <select id="f-panjang" class="neo-input w-full">
+                  <option value="23M">23 Meter</option>
+                  <option value="32M">32 Meter</option>
+                  <option value="16M">16 Meter</option>
+                  <option value="42M">42 Meter</option>
+                  <option value="44M">44 Meter</option>
+                  <option value="47M">47 Meter</option>
+                  <option value="24M">24 Meter</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Kapasitas Core</label
+                >
+                <select id="f-core" class="neo-input w-full">
+                  <option value="24CORE">24 Core</option>
+                  <option value="96CORE">96 Core</option>
+                  <option value="16CORE">16 Core</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Core Idle</label
+                >
+                <input
+                  type="number"
+                  id="f-idle"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jasa Penarikan (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="f-jasa"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jasa Splicing (Rp)
+                  <span class="text-gray-400 font-normal">(Opt)</span></label
+                >
+                <input
+                  type="number"
+                  id="f-splicing"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="hitungFeeder()"
+              class="neo-btn w-full text-emerald-600 font-bold py-2 mt-2 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-box text-purple-500 mr-2"></i> 3. Kalkulasi
+            Komponen ODP FO
+          </h2>
+          <form
+            id="form-odp"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jenis Splitter ODP</label
+                >
+                <select id="odp-split" class="neo-input w-full">
+                  <option value="1:8">Splitter 1:8</option>
+                  <option value="1:16">Splitter 1:16</option>
+                  <option value="1:64">Splitter 1:64</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi Penempatan</label
+                >
+                <input
+                  type="text"
+                  id="odp-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="odp-lat"
+                  placeholder="Koordinat Lat"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="odp-lng"
+                  placeholder="Koordinat Lng"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga Box ODP (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odp-box"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga PLC Splitter (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odp-plc"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Aksesoris Tiang (Klem, Baut, dll) (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odp-aksesoris"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jasa Pasang & Splicing (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odp-jasa"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="hitungODP()"
+              class="neo-btn w-full text-purple-600 font-bold py-2 mt-2 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-house-signal text-amber-500 mr-2"></i> 4. ODP
+            & Area Pekerjaan Rumah (Homepass)
+          </h2>
+          <form
+            id="form-home"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jumlah ODP</label
+                >
+                <input
+                  type="number"
+                  id="hm-qty"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="1"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jenis Splitter</label
+                >
+                <select id="hm-split" class="neo-input w-full">
+                  <option value="1:8">Splitter 1:8</option>
+                  <option value="1:16">Splitter 1:16</option>
+                  <option value="1:64">Splitter 1:64</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi ODP</label
+                >
+                <input
+                  type="text"
+                  id="hm-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Batas Range (R1 - R60)</label
+                >
+                <input
+                  type="text"
+                  id="hm-range"
+                  placeholder="Misal: R15"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="hm-lat"
+                  placeholder="Lat"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="hm-lng"
+                  placeholder="Lng"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Biaya Tarik Drop Kabel (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="hm-tarik"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Setting & Aktivasi (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="hm-aktivasi"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Bor & Instalasi Dalam (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="hm-bor"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-[11px]">
+              <div>
+                <label class="font-semibold text-gray-500 block mb-1"
+                  >Harga Box ODP</label
+                >
+                <input
+                  type="number"
+                  id="hm-box"
+                  placeholder="0"
+                  class="neo-input w-full text-xs"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="font-semibold text-gray-500 block mb-1"
+                  >Harga PLC Splitter</label
+                >
+                <input
+                  type="number"
+                  id="hm-plc"
+                  placeholder="0"
+                  class="neo-input w-full text-xs"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="font-semibold text-gray-500 block mb-1"
+                  >Biaya Aksesoris</label
+                >
+                <input
+                  type="number"
+                  id="hm-aksesoris"
+                  placeholder="0"
+                  class="neo-input w-full text-xs"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="font-semibold text-gray-500 block mb-1"
+                  >Jasa Pasang/Splice</label
+                >
+                <input
+                  type="number"
+                  id="hm-jasa"
+                  placeholder="0"
+                  class="neo-input w-full text-xs"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-500 block mb-1"
+                >Core Idle Client
+                <span class="text-gray-400 font-normal">(Opt)</span></label
+              >
+              <input
+                type="number"
+                id="hm-idle"
+                placeholder="0"
+                class="neo-input w-full"
+                min="0"
+              />
+            </div>
+            <button
+              type="button"
+              onclick="hitungHomepass()"
+              class="neo-btn w-full text-amber-600 font-bold py-2 mt-1 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-network-wired text-cyan-500 mr-2"></i> 5.
+            Kalkulasi Komponen ODC FO
+          </h2>
+          <form
+            id="form-odc"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jenis Splitter ODC</label
+                >
+                <select id="odc-split" class="neo-input w-full">
+                  <option value="1:4">Splitter 1:4</option>
+                  <option value="1:2">Splitter 1:2</option>
+                  <option value="1:8">Splitter 1:8</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi Penempatan ODC</label
+                >
+                <input
+                  type="text"
+                  id="odc-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="odc-lat"
+                  placeholder="Koordinat Lat"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="odc-lng"
+                  placeholder="Koordinat Lng"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga Kabinet ODC Outdoor (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odc-kabinet"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga PLC Per Ratio (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odc-plc"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Pondasi Beton (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odc-beton"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jasa Splicing ODC (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odc-splicing"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Sewa Lahan RT/RW (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="odc-sewa"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="hitungODC()"
+              class="neo-btn w-full text-cyan-600 font-bold py-2 mt-2 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+
+        <section class="neo-card p-6 rounded-3xl">
+          <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <i class="fa-solid fa-bezier-curve text-rose-500 mr-2"></i> 6.
+            Kalkulasi Kabel Drop Core
+          </h2>
+          <form
+            id="form-drop"
+            class="space-y-4"
+            onsubmit="event.preventDefault()"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Biaya Jarak Penarikan Total (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="dr-jarak-biaya"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Lokasi Penempatan Kabel</label
+                >
+                <input
+                  type="text"
+                  id="dr-lokasi"
+                  placeholder="Lokasi"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Latitude</label
+                >
+                <input
+                  type="text"
+                  id="dr-lat"
+                  placeholder="Koordinat Lat"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Longitude</label
+                >
+                <input
+                  type="text"
+                  id="dr-lng"
+                  placeholder="Koordinat Lng"
+                  class="neo-input w-full"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jumlah Core</label
+                >
+                <select id="dr-core" class="neo-input w-full">
+                  <option value="1 CORE">1 Core Utama</option>
+                  <option value="2 CORE CADANGAN">2 Core Cadangan</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga Drop Wire Clamp (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="dr-clamp"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Harga Fast Connector (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="dr-conn"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-500 block mb-1"
+                  >Jasa Penarikan Drop Core (Rp)</label
+                >
+                <input
+                  type="number"
+                  id="dr-jasa"
+                  placeholder="0"
+                  class="neo-input w-full"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="hitungDropCore()"
+              class="neo-btn w-full text-rose-600 font-bold py-2 mt-2 rounded-xl"
+            >
+              HITUNG TOTAL
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <section class="neo-card p-6 rounded-3xl mb-12 overflow-hidden">
+        <div
+          class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4"
+        >
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">
+              Konsolidasi Data Hasil Perhitungan
+            </h2>
+            <p class="text-xs text-gray-400">
+              Daftar global rekapitulasi semua modul komponen FTTH
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              onclick="exportToPDF()"
+              class="neo-btn text-red-600 font-semibold px-4 py-2 rounded-xl text-sm flex items-center gap-2"
+            >
+              <i class="fa-solid fa-file-pdf"></i> Cetak PDF
+            </button>
+            <button
+              onclick="exportToExcel()"
+              class="neo-btn text-green-600 font-semibold px-4 py-2 rounded-xl text-sm flex items-center gap-2"
+            >
+              <i class="fa-solid fa-file-excel"></i> Unduh Excel
+            </button>
+            <button
+              onclick="resetSemuaTabel()"
+              class="neo-btn text-gray-600 font-semibold px-4 py-2 rounded-xl text-sm flex items-center gap-2"
+            >
+              <i class="fa-solid fa-rotate-left"></i> Reset Semua
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl">
+          <table
+            id="master-table"
+            class="w-full text-left border-collapse text-sm"
+          >
+            <thead>
+              <tr
+                class="bg-gray-100 text-gray-600 uppercase text-[11px] tracking-wider border-b border-gray-200"
+              >
+                <th class="p-4 text-center">No</th>
+                <th class="p-4">Komponen/Fitur</th>
+                <th class="p-4">Spesifikasi/Detail</th>
+                <th class="p-4">Lokasi Pemetaan</th>
+                <th class="p-4">Koordinat (Lat, Lng)</th>
+                <th class="p-4 text-right">Total Anggaran</th>
+              </tr>
+            </thead>
+            <tbody
+              id="master-table-body"
+              class="divide-y divide-gray-100 bg-white/40"
+            >
+              <tr id="empty-row">
+                <td colspan="6" class="p-8 text-center text-gray-400 italic">
+                  Belum ada data kalkulasi masuk. Isi form dan klik hitung
+                  total.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="w-full text-center py-6 border-t border-gray-200 mt-12 bg-white/30 backdrop-blur-sm"
+    >
+      <p class="text-xs font-medium text-gray-500 tracking-wider">
+        2026@create by valentino Elektrical major
+      </p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
